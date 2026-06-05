@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script"; // 1. Import the Script component
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +28,20 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+
+        {/* 2. Add your Botpress Scripts here */}
+        {/* Replace these URLs with the ones copied from your Botpress Deploy Settings */}
+        <Script 
+          src="https://cdn.botpress.cloud/webchat/v3.6/inject.js" 
+          strategy="afterInteractive" 
+        />
+        <Script 
+          src="https://files.bpcontent.cloud/2026/05/07/09/20260507090809-9LS5WAXV.js" defer
+          strategy="afterInteractive" 
+        />    
+      </body>
     </html>
   );
 }
